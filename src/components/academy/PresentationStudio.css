@@ -1,0 +1,160 @@
+.fta-presentation {
+  margin: 24px 0;
+  color: #101d35;
+}
+
+.fta-presentation-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #101d35;
+  color: white;
+}
+
+.fta-presentation-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #d5b36a;
+  color: #101d35;
+}
+
+.fta-presentation-heading {
+  flex: 1;
+  min-width: 200px;
+}
+
+.fta-presentation-heading span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d5b36a;
+}
+
+.fta-presentation-heading h2 {
+  margin: 6px 0;
+  color: white;
+  font-size: 24px;
+}
+
+.fta-presentation-heading p {
+  color: #bfc9da;
+  font-size: 13px;
+  margin: 0;
+}
+
+.fta-presentation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #d5b36a;
+  color: #101d35;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fta-presentation button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.fta-presentation-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(260px, 100%), 1fr)
+  );
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.fta-presentation-list article {
+  border: 1px solid #e0e5ed;
+  border-radius: 15px;
+  overflow: hidden;
+  background: white;
+}
+
+.fta-presentation-cover {
+  aspect-ratio: 16 / 9;
+  padding: 20px;
+  background: linear-gradient(
+    135deg, #101d35, #263c5d
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid #d5b36a;
+}
+
+.fta-presentation-cover small,
+.fta-presentation-cover span {
+  color: #d5b36a;
+  font-size: 10px;
+}
+
+.fta-presentation-cover h3 {
+  font-size: 21px;
+  margin: 10px 0;
+  color: white;
+}
+
+.fta-presentation-info {
+  padding: 20px;
+}
+
+.fta-presentation-info p {
+  font-size: 12px;
+  color: #68758a;
+}
+
+.fta-presentation-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 16px 0;
+  font-size: 12px;
+}
+
+.fta-presentation-stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fta-presentation-info button {
+  width: 100%;
+  background: #101d35;
+  color: white;
+}
+
+.fta-presentation-empty {
+  padding: 45px 20px;
+  text-align: center;
+  background: #f5f7fa;
+  border: 1px dashed #cdd5e1;
+  border-radius: 15px;
+}
+
+.fta-presentation-notice,
+.fta-presentation-error {
+  padding: 12px;
+  font-size: 13px;
+  color: #9a3412;
+}
+
+.fta-spin {
+  animation: fta-presentation-spin 1s linear infinite;
+}
+
+@keyframes fta-presentation-spin {
+  to { transform: rotate(360deg); }
+}

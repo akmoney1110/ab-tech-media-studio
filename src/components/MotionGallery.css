@@ -1,0 +1,258 @@
+.mg-panel {
+    background: #101827;
+    border: 1px solid #d5b36a30;
+    border-radius: 14px;
+    padding: 18px;
+    color: #f8fafc;
+    margin: 14px 0;
+}
+
+.mg-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mg-header > svg {
+    color: #d5b36a;
+}
+
+.mg-header h3,
+.mg-dialog h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #f5f7fb;
+}
+
+.mg-header p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #91a3bc;
+}
+
+.mg-count {
+    margin-left: auto;
+    color: #d5b36a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.mg-categories {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.mg-categories button {
+    background: #1c293e;
+    color: #b9c8db;
+    border: 1px solid #ffffff0d;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.mg-categories button.active {
+    background: #d5b36a;
+    color: #101827;
+    font-weight: 700;
+}
+
+.mg-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(125px,1fr));
+    gap: 10px;
+    max-height: 480px;
+    overflow: auto;
+    padding: 3px;
+}
+
+.mg-effect {
+    background: #1a2639;
+    border: 1px solid #ffffff10;
+    border-radius: 9px;
+    padding: 7px;
+    text-align: left;
+    color: white;
+    cursor: pointer;
+    min-width: 0;
+    transition:
+        transform .2s,
+        border-color .2s,
+        background .2s;
+}
+
+.mg-effect:hover {
+    transform: translateY(-2px);
+    border-color: #d5b36a;
+    background: #243249;
+}
+
+.mg-thumbnail {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #080e18;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 9px;
+}
+
+.mg-thumbnail video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mg-play {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: #101827dd;
+    border-radius: 50%;
+    color: #d5b36a;
+}
+
+.mg-effect strong {
+    display: block;
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.mg-effect small {
+    font-size: 10px;
+    color: #91a3bc;
+}
+
+.mg-note {
+    color: #91a3bc;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 15px 0 0;
+}
+
+.mg-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #050910d9;
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.mg-dialog {
+    width: min(760px,95vw);
+    background: #101827;
+    border: 1px solid #d5b36a66;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.mg-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.mg-dialog header button {
+    background: transparent;
+    border: 0;
+    color: white;
+    cursor: pointer;
+}
+
+.mg-dialog video {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.mg-dialog small,
+.mg-dialog p {
+    color: #a8b7ca;
+    font-size: 12px;
+}
+
+.mg-effect.mg-selected {
+    border: 2px solid #d5b36a;
+    background: #2d3544;
+}
+
+.mg-apply {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #d5b36a;
+    color: #101827;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mg-apply:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.mg-boundary-selector {
+    display: grid;
+    gap: 9px;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #d5b36a35;
+    border-radius: 10px;
+    background: #0b1321;
+}
+
+.mg-boundary-selector label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #d5b36a;
+    text-transform: uppercase;
+}
+
+.mg-boundary-selector select {
+    width: 100%;
+    padding: 12px;
+    background: #1c293d;
+    color: #f8fafc;
+    border: 1px solid #d5b36a55;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.mg-boundary-selector select:focus {
+    border-color: #d5b36a;
+}
+
+.mg-boundary-selector p {
+    margin: 0;
+    font-size: 12px;
+    color: #a8b7ca;
+}
+
+.mg-success {
+    color: #86efac;
+    font-size: 12px;
+    padding: 10px;
+    border-radius: 7px;
+    background: #16a34a15;
+    border: 1px solid #16a34a40;
+}

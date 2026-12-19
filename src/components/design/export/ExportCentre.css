@@ -1,0 +1,271 @@
+.pec-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:1600;
+    background:#030711d9;
+    backdrop-filter:blur(10px);
+    display:grid;
+    place-items:center;
+    padding:24px;
+}
+
+.pec-modal {
+    width:min(1200px,100%);
+    max-height:92vh;
+    overflow:auto;
+    background:#101a2a;
+    color:#edf2f8;
+    border:1px solid #35445b;
+    border-radius:20px;
+    padding:24px;
+    font-size:13px;
+}
+
+.pec-modal * {
+    box-sizing:border-box;
+}
+
+.pec-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+}
+
+.pec-header small {
+    color:#d5b36a;
+    letter-spacing:2px;
+    font-size:10px;
+}
+
+.pec-header h2 {
+    font-size:24px;
+    margin:8px 0;
+}
+
+.pec-header p {
+    color:#91a4bd;
+}
+
+.pec-modal button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    color:#e3ebf5;
+    background:#1b293d;
+    border:1px solid #35445b;
+    border-radius:9px;
+    cursor:pointer;
+    font:inherit;
+}
+
+.pec-modal button.active,
+.pec-modal button:hover:not(:disabled) {
+    color:#d5b36a;
+    border-color:#d5b36a;
+}
+
+.pec-modal button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.pec-tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:18px 0;
+    border-bottom:1px solid #35445b;
+}
+
+.pec-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 350px;
+    gap:24px;
+    padding-top:24px;
+}
+
+.pec-preview-panel {
+    min-width:0;
+}
+
+.pec-preview {
+    min-height:320px;
+    padding:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #35445b;
+    border-radius:12px;
+    background-color:#dce1e7;
+    background-image:conic-gradient(
+        #b9c1cc 25%,
+        transparent 0 50%,
+        #b9c1cc 0 75%,
+        transparent 0
+    );
+    background-size:20px 20px;
+}
+
+.pec-preview img {
+    max-width:100%;
+    max-height:450px;
+    object-fit:contain;
+    box-shadow:0 12px 40px #0004;
+}
+
+.pec-preview-caption {
+    text-align:center;
+    padding:12px;
+    color:#91a4bd;
+}
+
+.pec-settings {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.pec-settings label {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    color:#b9c8da;
+    font-size:12px;
+}
+
+.pec-settings input,
+.pec-settings select {
+    min-width:0;
+    width:100%;
+    background:#0b1423;
+    border:1px solid #35445b;
+    color:#edf2f8;
+    border-radius:8px;
+    padding:11px;
+}
+
+.pec-settings input[type="range"] {
+    accent-color:#d5b36a;
+}
+
+.pec-settings label.pec-check {
+    flex-direction:row;
+    align-items:center;
+}
+
+.pec-check input {
+    width:auto;
+    accent-color:#d5b36a;
+}
+
+.pec-fields {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.pec-format-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.pec-summary {
+    background:#182538;
+    border:1px solid #35445b;
+    border-radius:10px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.pec-summary small,
+.pec-settings > small {
+    color:#91a4bd;
+    line-height:1.6;
+}
+
+.pec-modal button.pec-gold {
+    background:#d5b36a;
+    color:#101d35;
+    font-weight:700;
+    padding:15px;
+}
+
+.pec-paper {
+    position:relative;
+    width:min(330px,90%);
+    aspect-ratio:210/297;
+    background:white;
+    margin:20px auto;
+    box-shadow:0 8px 25px #0005;
+}
+
+.pec-paper-card {
+    position:absolute;
+    overflow:hidden;
+    border:1px solid #ddd;
+}
+
+.pec-paper-card img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.pec-sheet p {
+    text-align:center;
+    color:#91a4bd;
+}
+
+.pec-back-preview {
+    max-width:100%;
+    max-height:140px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:8px;
+}
+
+.pec-error,
+.pec-success {
+    padding:12px;
+    border-radius:8px;
+    line-height:1.6;
+}
+
+.pec-error {
+    background:#7f1d1d44;
+    color:#fca5a5;
+}
+
+.pec-success {
+    background:#14532d44;
+    color:#86efac;
+}
+
+.pec-spin {
+    animation:pec-spin 1s linear infinite;
+}
+
+@keyframes pec-spin {
+    to {transform:rotate(360deg);}
+}
+
+@media(max-width:850px){
+
+    .pec-layout {
+        grid-template-columns:1fr;
+    }
+
+    .pec-backdrop {
+        padding:8px;
+    }
+
+    .pec-modal {
+        padding:15px;
+    }
+}

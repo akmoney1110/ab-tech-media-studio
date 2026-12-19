@@ -1,0 +1,254 @@
+.tg-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:1500;
+    background:#030711c9;
+    backdrop-filter:blur(9px);
+    display:grid;
+    place-items:center;
+    padding:24px;
+}
+
+.tg-modal {
+    width:min(1250px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:#101a2a;
+    color:#edf2f8;
+    border:1px solid #35445b;
+    border-radius:20px;
+    padding:24px;
+}
+
+.tg-header {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.tg-header small {
+    color:#d5b36a;
+    letter-spacing:2px;
+    font-size:10px;
+}
+
+.tg-header h2 {
+    margin:8px 0;
+    font-size:25px;
+}
+
+.tg-header p {
+    color:#91a4bd;
+}
+
+.tg-navigation,
+.tg-categories {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:18px 0;
+}
+
+.tg-navigation select {
+    margin-left:auto;
+    max-width:240px;
+}
+
+.tg-modal button.active {
+    color:#d5b36a;
+    border-color:#d5b36a;
+    background:#d5b36a12;
+}
+
+.tg-search {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 12px;
+    background:#0b1423;
+    border:1px solid #35445b;
+    border-radius:10px;
+}
+
+.tg-search svg {
+    color:#d5b36a;
+}
+
+.tg-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:16px;
+}
+
+.tg-modal button.tg-card {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    padding:0;
+    overflow:hidden;
+    text-align:left;
+    background:#182538;
+    border-radius:12px;
+}
+
+.tg-preview {
+    position:relative;
+    isolation:isolate;
+    width:100%;
+    padding:9%;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    container-type:inline-size;
+    box-sizing:border-box;
+}
+
+.tg-preview small {
+    font-size:4cqw;
+    letter-spacing:.08em;
+}
+
+.tg-preview-content {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    width:100%;
+}
+
+.tg-preview-content span {
+    font-size:3.5cqw;
+    letter-spacing:.08em;
+}
+
+.tg-preview-content strong {
+    font-size:9cqw;
+    line-height:1.08;
+    overflow-wrap:anywhere;
+}
+
+.tg-preview-content i {
+    width:30%;
+    height:4px;
+    border-radius:3px;
+}
+
+.tg-preview:after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    width:65%;
+    aspect-ratio:1;
+    right:-25%;
+    bottom:-30%;
+    border:1px solid var(--accent);
+    border-radius:50%;
+    opacity:.35;
+}
+
+.tg-variant-1:after {
+    inset:4%;
+    width:auto;
+    aspect-ratio:auto;
+    border-radius:0;
+}
+
+.tg-variant-2:after {
+    border-radius:0;
+    transform:rotate(35deg);
+    background:var(--accent);
+    opacity:.15;
+}
+
+.tg-variant-3:after {
+    inset:0 auto 0 0;
+    width:4%;
+    height:100%;
+    border-radius:0;
+    background:var(--accent);
+    opacity:1;
+}
+
+.tg-variant-4:after {
+    background:var(--accent);
+    opacity:.08;
+}
+
+.tg-card-details {
+    padding:13px;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.tg-card-details small {
+    color:#91a4bd;
+}
+
+.tg-card-details span {
+    color:#d5b36a;
+    font-size:11px;
+}
+
+.tg-brand-editor {
+    display:grid;
+    grid-template-columns:240px minmax(0,1fr);
+    gap:24px;
+}
+
+.tg-brand-list,
+.tg-brand-form {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.tg-brand-list button {
+    justify-content:flex-start;
+}
+
+.tg-brand-dot {
+    width:18px;
+    height:18px;
+    border-radius:50%;
+}
+
+.tg-brand-form {
+    max-width:650px;
+}
+
+.tg-brand-form label {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    color:#b6c6da;
+}
+
+.tg-colors {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.tg-colors input[type="color"] {
+    height:60px;
+}
+
+@media(max-width:700px){
+    .tg-backdrop {
+        padding:8px;
+    }
+
+    .tg-modal {
+        padding:14px;
+    }
+
+    .tg-brand-editor {
+        grid-template-columns:1fr;
+    }
+
+    .tg-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}

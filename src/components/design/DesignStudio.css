@@ -1,0 +1,372 @@
+.ds-root {
+    --gold:#d5b36a;
+    --border:#2b384c;
+    --panel:#131f30;
+    background:#0b1220;
+    color:#edf2f8;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    font-size:13px;
+}
+
+.ds-root * {
+    box-sizing:border-box;
+}
+
+.ds-root button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#1d2b3e;
+    color:#dbe5f2;
+    font:inherit;
+    cursor:pointer;
+}
+
+.ds-root button:hover:not(:disabled),
+.ds-root button.active {
+    border-color:var(--gold);
+    color:var(--gold);
+}
+
+.ds-root button:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.ds-root button.ds-gold {
+    background:var(--gold);
+    color:#101d35;
+    font-weight:700;
+}
+
+.ds-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+    padding:18px;
+    border-bottom:1px solid var(--border);
+}
+
+.ds-header small {
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.ds-header h2 {
+    margin:5px 0;
+    font-size:18px;
+}
+
+.ds-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.ds-header > input {
+    max-width:200px;
+}
+
+.ds-workspace {
+    display:grid;
+    grid-template-columns:72px minmax(0,1fr) 265px;
+    min-height:700px;
+}
+
+.ds-toolbar {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    padding:10px 6px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+}
+
+.ds-toolbar button {
+    flex-direction:column;
+    padding:12px 3px;
+    background:transparent;
+    border-color:transparent;
+}
+
+.ds-toolbar button span {
+    font-size:9px;
+}
+
+.ds-toolbar button svg {
+    color:var(--gold);
+}
+
+.ds-main {
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+}
+
+.ds-artboard-header,
+.ds-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px;
+    background:#101a29;
+    color:#91a4bd;
+}
+
+.ds-artboard-header {
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.ds-stage {
+    height:65vh;
+    min-height:520px;
+    max-height:1000px;
+    overflow:auto;
+    display:flex;
+    padding:24px;
+    background:radial-gradient(
+        ellipse at center,
+        #2a3648,
+        #101827 85%
+    );
+}
+
+.ds-stage:fullscreen {
+    height:100%;
+    width:100%;
+    max-height:none;
+}
+
+.ds-stage .canvas-container {
+    flex-shrink:0;
+    margin:auto;
+    box-shadow:0 20px 70px #0008;
+    background-color:#e1e5ea;
+    background-image:conic-gradient(
+        #b9c1cc 25%,
+        transparent 0 50%,
+        #b9c1cc 0 75%,
+        transparent 0
+    );
+    background-size:20px 20px;
+}
+
+.ds-footer {
+    justify-content:center;
+    flex-wrap:wrap;
+    border-top:1px solid var(--border);
+}
+
+.ds-footer input[type="range"] {
+    max-width:110px;
+}
+
+.ds-inspector {
+    padding:15px;
+    background:var(--panel);
+    border-left:1px solid var(--border);
+    min-width:0;
+    max-height:850px;
+    overflow:auto;
+}
+
+.ds-inspector section {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding-bottom:18px;
+    margin-bottom:18px;
+    border-bottom:1px solid var(--border);
+}
+
+.ds-inspector h3 {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 5px;
+    font-size:14px;
+    color:#eaf0f8;
+}
+
+.ds-inspector label {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    color:#a6b6cc;
+    font-size:11px;
+}
+
+.ds-root input:not([type="range"]):not([type="file"]),
+.ds-root select {
+    width:100%;
+    min-width:0;
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:#0b1423;
+    color:#edf2f8;
+    font:inherit;
+}
+
+.ds-root input[type="color"] {
+    min-height:36px;
+}
+
+.ds-root input[type="range"] {
+    width:100%;
+    accent-color:var(--gold);
+}
+
+.ds-two {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.ds-swatches {
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:5px;
+}
+
+.ds-swatches button {
+    padding:0;
+    aspect-ratio:1;
+}
+
+.ds-layer {
+    padding:7px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#1a2739;
+}
+
+.ds-layer.active {
+    border-color:var(--gold);
+}
+
+.ds-root button.ds-layer-name {
+    width:100%;
+    justify-content:flex-start;
+    border:0;
+    background:transparent;
+    overflow-wrap:anywhere;
+    text-align:left;
+    font-size:11px;
+}
+
+.ds-layer-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:3px;
+}
+
+.ds-layer-actions button {
+    padding:6px;
+}
+
+.ds-error,
+.ds-message {
+    padding:12px 18px;
+    overflow-wrap:anywhere;
+}
+
+.ds-error {
+    background:#7f1d1d33;
+    color:#fca5a5;
+}
+
+.ds-message {
+    background:#14532d33;
+    color:#86efac;
+}
+
+.ds-modal-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#000b;
+    backdrop-filter:blur(7px);
+    display:grid;
+    place-items:center;
+    padding:20px;
+}
+
+.ds-modal {
+    width:min(760px,100%);
+    max-height:85vh;
+    overflow:auto;
+    background:var(--panel);
+    padding:24px;
+    border:1px solid var(--border);
+    border-radius:16px;
+}
+
+.ds-modal header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.ds-library {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:10px;
+}
+
+.ds-library button {
+    flex-direction:column;
+    align-items:flex-start;
+    overflow-wrap:anywhere;
+    text-align:left;
+}
+
+.ds-library svg {
+    color:var(--gold);
+}
+
+.ds-library small {
+    color:#91a4bd;
+}
+
+@media(max-width:1100px){
+    .ds-workspace {
+        grid-template-columns:60px minmax(0,1fr) 220px;
+    }
+}
+
+@media(max-width:760px){
+    .ds-workspace {
+        display:flex;
+        flex-direction:column;
+    }
+
+    .ds-toolbar {
+        flex-direction:row;
+        overflow-x:auto;
+    }
+
+    .ds-toolbar button {
+        min-width:60px;
+    }
+
+    .ds-stage {
+        height:45vh;
+        min-height:300px;
+    }
+
+    .ds-inspector {
+        max-height:none;
+    }
+}

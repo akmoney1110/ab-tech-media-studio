@@ -1,0 +1,99 @@
+.asc-panel {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #293548;
+    border-radius: 12px;
+    background: #101824;
+    min-width: 0;
+}
+
+.asc-panel small {
+    color: #d5b36a;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.asc-panel h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.asc-panel label {
+    display: grid;
+    gap: 7px;
+}
+
+.asc-panel select {
+    width: 100%;
+    min-width: 0;
+}
+
+.asc-presets {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+}
+
+.asc-presets button {
+    display: grid;
+    gap: 8px;
+    text-transform: capitalize;
+    padding: 10px;
+}
+
+.asc-presets button span {
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 5px;
+    font-size: 25px;
+}
+
+.asc-colors {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+}
+
+.asc-colors label {
+    font-size: 10px;
+}
+
+.asc-colors input[type="color"] {
+    width: 100%;
+    height: 42px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.asc-colors span {
+    font-size: 10px;
+    color: #aab7c8;
+}
+
+.asc-toggles {
+    display: flex;
+    gap: 7px;
+}
+
+.asc-toggles button {
+    flex: 1;
+    text-transform: capitalize;
+}
+
+.asc-toggles button.active {
+    border-color: #d5b36a;
+    background: #d5b36a20;
+    color: #d5b36a;
+}
+
+.asc-slider span {
+    display: flex;
+    justify-content: space-between;
+}
+
+.asc-slider input {
+    width: 100%;
+    accent-color: #d5b36a;
+}

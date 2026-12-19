@@ -1,0 +1,78 @@
+.isw-root {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.isw-navigation {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:18px;
+    padding:22px;
+    background:linear-gradient(120deg,#101d35,#192b43);
+    border:1px solid #304058;
+    border-radius:16px;
+    color:#edf2f8;
+}
+
+.isw-heading small {
+    color:#d5b36a;
+    letter-spacing:2px;
+    font-size:9px;
+}
+
+.isw-heading h2 {
+    margin:6px 0;
+    font-size:24px;
+}
+
+.isw-heading p {
+    margin:5px 0;
+    font-size:12px;
+    color:#9aacc4;
+}
+
+.isw-tabs {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.isw-tabs button {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 18px;
+    background:#0b142380;
+    color:#dce5f1;
+    border:1px solid #34455c;
+    border-radius:11px;
+    text-align:left;
+    cursor:pointer;
+}
+
+.isw-tabs button.active {
+    border-color:#d5b36a;
+    background:#d5b36a13;
+}
+
+.isw-tabs button svg {
+    color:#d5b36a;
+}
+
+.isw-tabs button div {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.isw-tabs button small {
+    color:#91a4bd;
+    font-size:10px;
+}
+
+.isw-root > div[hidden] {
+    display:none!important;
+}
