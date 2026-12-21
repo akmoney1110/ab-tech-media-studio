@@ -1,7 +1,16 @@
+// MEDIA_TRASH_WORKSPACE_V1
+import MediaTrash from "./components/management/MediaTrash";
+
+// MEDIA_MANAGEMENT_WORKSPACE_V1
+import MediaManagement from "./components/management/MediaManagement";
+
 import {
     lazy as lazyAcademy,
     Suspense as AcademySuspense
 } from "react";
+
+// FTA_LESSON_FACTORY_WORKSPACE_V1
+const LessonFactory = lazyAcademy(()=>import("./components/academy/LessonFactory"));
 
 const AcademyProductionStudio = lazyAcademy(
     ()=>import(
@@ -49,6 +58,12 @@ import './App.css'
 import CreativeWorkspace from './components/CreativeWorkspace'
 
 const modules = [
+  { id: 'trash', name: 'Storage & Trash',
+    icon: FolderOpen, description: 'Recover and remove stored media.' },
+
+  { id: 'management', name: 'Media Management',
+    icon: FolderOpen, description: 'Manage stored media and records.' },
+
   { id: 'dashboard', name: 'Overview', icon: LayoutDashboard },
   { id: 'downloader', name: 'Media Downloader', icon: Download, description: 'Import authorized online media.' },
   { id: 'editor', name: 'Video Editor', icon: Clapperboard, description: 'Trim, cut and transform videos.' },
@@ -57,6 +72,7 @@ const modules = [
   { id: 'converter', name: 'Media Converter', icon: Repeat2, description: 'Convert between media formats.' },
   { id: 'compressor', name: 'Media Compressor', icon: Minimize2, description: 'Optimize media file sizes.' },
   { id: 'academy', name: 'Academy Studio', icon: GraduationCap, description: 'Produce branded educational videos.' },
+  { id: 'lesson-factory', name: 'Lesson Factory', icon: GraduationCap, description: 'Generate and review complete Academy lessons.' },
   { id: 'exports', name: 'Export Manager',
             icon: Download, description: 'Manage completed media exports.' },
   { id: 'library', name: 'Media Library', icon: FolderOpen, description: 'Manage your creative assets.' },
@@ -86,13 +102,16 @@ export default function App() {
   const [evidence, setEvidence] = useState('')
   const [authorized, setAuthorized] = useState(false)
 
-  async function refresh() {
+  async function refresh(shouldApply) {
     const results = await Promise.all([
       mediaAPI.assets(),
       mediaAPI.exports(),
       mediaAPI.downloads(),
     ])
 
+    if (typeof shouldApply === 'function' && !shouldApply()) return
+
+    setError(old => old === 'Unable to refresh media records.' ? '' : old)
     setAssets(results[0].data)
     setExports(results[1].data)
     setDownloads(results[2].data)
@@ -167,13 +186,44 @@ export default function App() {
   useEffect(() => {
     if (!connected) return
 
-    const interval = setInterval(() => {
-      refresh().catch(() => {
-        setError('Unable to refresh media records.')
-      })
+    let active = true
+    let pending = false
+
+    const interval = setInterval(async () => {
+      if (!active || pending) return
+      pending = true
+
+      try {
+        await refresh(() => active)
+      } catch (err) {
+        if (!active) return
+
+        const status = err.response?.status
+
+        if (status === 401 || status === 403) {
+          active = false
+          clearInterval(interval)
+
+          setConnected(false)
+          setAdministrator(null)
+          setHealth(null)
+          setAssets([])
+          setExports([])
+          setDownloads([])
+          setPage('dashboard')
+          setError('Session expired. Sign in again.')
+        } else {
+          setError(old => old || 'Unable to refresh media records.')
+        }
+      } finally {
+        pending = false
+      }
     }, 3000)
 
-    return () => clearInterval(interval)
+    return () => {
+      active = false
+      clearInterval(interval)
+    }
   }, [connected])
 
   async function submitDownload(event) {
@@ -379,7 +429,17 @@ export default function App() {
               </div>
             </>
 
-          ) : page === 'downloader' ? (
+          
+    
+    ) : page === 'trash' ? (
+
+        <MediaTrash refresh={refresh}/>
+
+    ) : page === 'management' ? (
+
+        <MediaManagement refresh={refresh}/>
+
+    ) : page === 'downloader' ? (
 
             <>
               <h1>Media Downloader</h1>
@@ -489,6 +549,10 @@ export default function App() {
             />
         </WorkspaceSuspense>
 
+    ) : page === "lesson-factory" ? (
+        <AcademySuspense fallback={<div className="panel">Loading Lesson Factory…</div>}>
+            <LessonFactory navigate={navigate}/>
+        </AcademySuspense>
     ) : page === "academy" ? (
 
         <AcademySuspense fallback={

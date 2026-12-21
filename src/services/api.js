@@ -1,3 +1,4 @@
+import { resumableUpload } from './resumableUpload'
 import axios from 'axios'
 
 let accessToken = null
@@ -29,23 +30,8 @@ export const mediaAPI = {
   downloadStatus: id => api.get(`downloads/${id}/`),
   process: data => api.post('process/', data),
 
-  upload: (file, authorized, onProgress) => {
-    const data = new FormData()
-
-    data.append('file', file)
-    data.append('authorized', String(authorized))
-
-    return api.post('assets/upload/', data, {
-      timeout: 600000,
-      onUploadProgress: event => {
-        if (event.total && onProgress) {
-          onProgress(
-            Math.round(event.loaded / event.total * 100)
-          )
-        }
-      },
-    })
-  },
+  upload: (file, authorized, onProgress, options = {}) =>
+    resumableUpload(api, file, authorized, onProgress, options),
 
   exportStatus: id => api.get(`exports/${id}/`),
 

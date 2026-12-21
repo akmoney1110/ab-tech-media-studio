@@ -1,3 +1,4 @@
+import "./ProfessionalCrop.css";
 import TransitionControls from "./TransitionControls";
 import GraphicsTimeline from "./GraphicsTimeline";
 import SubtitleTimeline from "./SubtitleTimeline";
@@ -700,44 +701,137 @@ export default function ProfessionalEditor({
                             </label>
                         </>}
 
-                        {tool === "crop" && <>
-                            <h3>Crop video</h3>
-                            <label>
-                                <input
-                                    type="checkbox"
-                                    checked={!!options.crop}
-                                    onChange={e => change({
-                                        crop: e.target.checked
-                                            ? {x:0.1,y:0.1,width:0.8,height:0.8}
-                                            : null
-                                    })}
-                                />
-                                Enable crop
-                            </label>
 
-                            {options.crop && [
-                                ["x", "Left", 0, 1-options.crop.width],
-                                ["y", "Top", 0, 1-options.crop.height],
-                                ["width", "Width", 0.05, 1-options.crop.x],
-                                ["height", "Height", 0.05, 1-options.crop.y],
-                            ].map(([key,label,min,max]) => (
-                                <Range
-                                    key={key}
-                                    label={label}
-                                    value={options.crop[key]}
-                                    min={min}
-                                    max={max}
-                                    step={0.01}
-                                    change={value => change({
-                                        crop: {...options.crop,[key]:value}
-                                    })}
-                                />
-                            ))}
+                        {/* PROFESSIONAL_CROP_CONTROLS_V1 */}
 
-                            <p className="pe-note">
-                                Crop is applied during export.
-                            </p>
-                        </>}
+                        {tool === "crop" && (
+                            <div className="professional-crop-panel">
+
+                                <small>CROP STUDIO</small>
+                                <h3>Reframe your video</h3>
+
+                                <p>
+                                    Remove unwanted areas and focus
+                                    attention on your subject.
+                                </p>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        checked={!!options.crop}
+                                        onChange={event => change({
+                                            crop: event.target.checked
+                                                ? {x:0.1,y:0.1,width:0.8,height:0.8}
+                                                : null,
+                                            aspect_ratio: "original"
+                                        })}
+                                    />
+                                    Enable live cropping
+                                </label>
+
+                                <div className="crop-presets">
+                                    {[
+                                        ["Original", null],
+                                        ["16:9", 16/9],
+                                        ["9:16", 9/16],
+                                        ["1:1", 1],
+                                        ["4:3", 4/3],
+                                        ["4:5", 4/5],
+                                    ].map(([label, ratio]) => (
+                                        <button
+                                            type="button"
+                                            key={label}
+                                            onClick={() => {
+                                                if (!ratio) {
+                                                    change({
+                                                        crop:null,
+                                                        aspect_ratio:"original"
+                                                    });
+                                                    return;
+                                                }
+
+                                                const sourceRatio =
+                                                    (asset.width || 1920) /
+                                                    (asset.height || 1080);
+
+                                                const width = Math.min(
+                                                    1, ratio/sourceRatio
+                                                );
+
+                                                const height = Math.min(
+                                                    1, sourceRatio/ratio
+                                                );
+
+                                                change({
+                                                    crop:{
+                                                        x:(1-width)/2,
+                                                        y:(1-height)/2,
+                                                        width,
+                                                        height
+                                                    },
+                                                    aspect_ratio:"original"
+                                                });
+                                            }}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {options.crop && <>
+                                    <div className="crop-dimensions">
+                                        <small>SELECTED AREA</small>
+                                        <strong>
+                                            {Math.floor(asset.width *
+                                                options.crop.width / 2)*2}
+                                            {" × "}
+                                            {Math.floor(asset.height *
+                                                options.crop.height / 2)*2}
+                                        </strong>
+                                        <span>Estimated source pixels</span>
+                                    </div>
+
+                                    {[
+                                        ["x","Left",0,1-options.crop.width],
+                                        ["y","Top",0,1-options.crop.height],
+                                        ["width","Width",0.05,1-options.crop.x],
+                                        ["height","Height",0.05,1-options.crop.y],
+                                    ].map(([key,label,min,max]) => (
+                                        <Range
+                                            key={key}
+                                            label={label}
+                                            min={min}
+                                            max={Math.max(min,max)}
+                                            step={0.001}
+                                            value={options.crop[key]}
+                                            change={value => change({
+                                                crop:{
+                                                    ...options.crop,
+                                                    [key]:value
+                                                },
+                                                aspect_ratio:"original"
+                                            })}
+                                        />
+                                    ))}
+                                </>}
+
+                                <button
+                                    type="button"
+                                    className="crop-reset"
+                                    onClick={() => change({
+                                        crop:null,
+                                        aspect_ratio:"original"
+                                    })}
+                                >
+                                    Reset crop
+                                </button>
+
+                                <p className="pe-note">
+                                    Crop settings are saved with your
+                                    project. Original media remains intact.
+                                </p>
+                            </div>
+                        )}
 
                         {tool === "adjust" && <>
                             <h3>Video adjustments</h3>

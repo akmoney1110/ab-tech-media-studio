@@ -696,7 +696,22 @@ const SequencePlayer = forwardRef(function SequencePlayer({
         }
     }
 
+
+    // LIVE_CROP_PREVIEW_V1
+
+    const crop = options.crop;
+
+    const cropStyle = crop ? {
+        clipPath: `inset(
+            ${crop.y * 100}%
+            ${(1 - crop.x - crop.width) * 100}%
+            ${(1 - crop.y - crop.height) * 100}%
+            ${crop.x * 100}%
+        )`,
+    } : {};
+
     const previewStyle={
+
         filter:[
             `brightness(${1+(options.brightness||0)})`,
             `contrast(${options.contrast??1})`,
@@ -732,6 +747,7 @@ const SequencePlayer = forwardRef(function SequencePlayer({
                         preload="auto"
                         style={{
                             ...previewStyle,
+                            ...cropStyle,
                             opacity:index===activeSlot?1:0,
                             zIndex:index===activeSlot?2:1,
                         }}

@@ -5,7 +5,7 @@ import {
   LoaderCircle, Clock, GraduationCap
 } from 'lucide-react'
 
-import { mediaAPI } from '../services/api'
+import api, { mediaAPI } from '../services/api'
 
 const size = bytes =>
   `${(Number(bytes || 0) / 1048576).toFixed(2)} MB`
@@ -48,7 +48,17 @@ async function saveFile(path, filename) {
 export default function CreativeWorkspace({
   page, assets, exports, refresh, navigate
 }) {
+  // RESUMABLE_IMPORT_INTERFACE_V2
   const player = useRef(null)
+  const uploadController = useRef(null)
+  const uploadSession = useRef(null)
+  const [uploadStatus, setUploadStatus] = useState('')
+  const [uploadPaused, setUploadPaused] = useState(false)
+
+  useEffect(() => {
+    return () => uploadController.current?.abort()
+  }, [])
+
   const [assetId, setAssetId] = useState('')
   const [file, setFile] = useState(null)
   const [authorized, setAuthorized] = useState(false)
@@ -164,28 +174,91 @@ export default function CreativeWorkspace({
   async function upload(event) {
     event.preventDefault()
 
-    if (!file || !authorized) return
+    if (!file || !authorized || uploadController.current) return
+
+    const form = event.currentTarget
+    const controller = new AbortController()
+
+    uploadController.current = controller
 
     setBusy(true)
+    setUploadPaused(false)
     setError('')
     setMessage('')
-    setUploadProgress(0)
+    setUploadStatus('Checking saved upload progress…')
 
     try {
       const response = await mediaAPI.upload(
-        file, authorized, setUploadProgress
+        file,
+        authorized,
+        setUploadProgress,
+        {
+          signal: controller.signal,
+          onStatus: setUploadStatus,
+          onSession: session => {
+            uploadSession.current = session
+          }
+        }
       )
 
-      await refresh()
       setAssetId(response.data.id)
       setFile(null)
       setAuthorized(false)
       setMessage('Media imported successfully.')
-      event.target.reset()
+      setUploadStatus('Import complete.')
+      uploadSession.current = null
+      form.reset()
+
+      try {
+        await refresh()
+      } catch {
+        setUploadStatus('Imported. Refresh the library to view it.')
+      }
+
+    } catch (error) {
+      if (controller.signal.aborted) {
+        setUploadPaused(true)
+        setUploadStatus('Upload paused. Confirmed progress is saved.')
+      } else {
+        setError(errorMessage(error))
+        setUploadStatus('Import interrupted. Select Resume to retry.')
+        setUploadPaused(true)
+      }
+    } finally {
+      uploadController.current = null
+      setBusy(false)
+    }
+  }
+
+  async function cancelImport() {
+    if (busy) return
+
+    if (!window.confirm('Cancel this unfinished media import?')) return
+
+    const session = uploadSession.current
+
+    try {
+      if (session) {
+        const response = await api.post(
+          session.endpoint,
+          { action: 'cancel' }
+        )
+
+        localStorage.removeItem(session.storageKey)
+
+        if (response.data.status === 'completed') {
+          setMessage('This media was already imported.')
+          await refresh()
+        }
+      }
+
+      uploadSession.current = null
+      setUploadProgress(0)
+      setUploadPaused(false)
+      setUploadStatus('Import cancelled.')
+      setError('')
     } catch (error) {
       setError(errorMessage(error))
-    } finally {
-      setBusy(false)
     }
   }
 
@@ -317,25 +390,67 @@ export default function CreativeWorkspace({
 
             <input type="file"
               accept=".mp4,.mov,.webm,.mp3,.wav,.m4a,.flac"
-              onChange={e => setFile(e.target.files[0])}
+              disabled={busy || uploadPaused}
+              onChange={e => {
+                setFile(e.target.files[0])
+                setUploadProgress(0)
+                setUploadStatus('')
+              }}
               required
             />
 
             <label className="checkbox-row">
               <input type="checkbox"
                 checked={authorized}
+                disabled={busy}
                 onChange={e => setAuthorized(e.target.checked)}
                 required
               />
               I have permission to use and modify this file.
             </label>
 
-            {busy && <progress max="100" value={uploadProgress}/>}
+            {(busy || uploadPaused || uploadProgress > 0) && (
+              <div className="resilient-upload-progress">
+                <div className="resilient-upload-heading">
+                  <strong>{file?.name || 'Media import'}</strong>
+                  <strong>{uploadProgress}%</strong>
+                </div>
+
+                <progress max="100" value={uploadProgress}/>
+
+                <p role="status" aria-live="polite">
+                  {uploadStatus}
+                </p>
+
+                <small>
+                  Confirmed chunks are saved on the server.
+                  You can resume after reconnecting.
+                </small>
+              </div>
+            )}
+
+            {busy && (
+              <button type="button"
+                className="secondary-button"
+                onClick={() => uploadController.current?.abort()}>
+                <Pause size={17}/> Pause upload
+              </button>
+            )}
+
+            {uploadPaused && !busy && (
+              <button type="button"
+                className="secondary-button"
+                onClick={cancelImport}>
+                Cancel import
+              </button>
+            )}
 
             <button className="primary"
               disabled={busy || !file || !authorized}>
               <Upload size={17}/>
-              {busy ? `Uploading ${uploadProgress}%` : 'Import file'}
+              {busy
+                ? `Importing ${uploadProgress}%`
+                : uploadPaused ? 'Resume import' : 'Import file'}
             </button>
           </form>
 
